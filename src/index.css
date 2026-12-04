@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="harvest"] {
+  --bg-app: #FAF8F5;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #F4F1EA;
+  --bg-sidebar: #064E3B;
+  --bg-topbar: rgba(255, 255, 255, 0.88);
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --border-color: #E2E8F0;
+  --accent-primary: #059669;
+  --accent-gold: #D97706;
+}
+
+[data-theme="dark"] {
+  --bg-app: #090D16;
+  --bg-card: #111827;
+  --bg-subtle: #1E293B;
+  --bg-sidebar: #05080F;
+  --bg-topbar: rgba(17, 24, 39, 0.88);
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-color: #1F2937;
+  --accent-primary: #10B981;
+  --accent-gold: #F59E0B;
+}
+
+[data-theme="teal"] {
+  --bg-app: #F0FDFA;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #CCFBF1;
+  --bg-sidebar: #115E59;
+  --bg-topbar: rgba(255, 255, 255, 0.9);
+  --text-main: #0F172A;
+  --text-muted: #334155;
+  --border-color: #99F6E4;
+  --accent-primary: #0D9488;
+  --accent-gold: #EA580C;
+}
+
+@layer base {
+  body {
+    font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+.theme-app {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.theme-card {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.theme-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-color);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-border {
+  border-color: var(--border-color);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 0.28s ease-out forwards;
+}
+
+@keyframes scanBeam {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 92%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 1.6s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 16px rgba(217, 119, 6, 0);
+  }
+  100% {
+    transform: scale(0.97);
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 1.4s infinite;
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  animation: waveBar 0.75s ease-in-out infinite;
+  transform-origin: center;
+}
